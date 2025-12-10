@@ -1,0 +1,13 @@
+<h2>Résultat de la recherche</h2>
+
+{% if tuteur %}
+    <p>Tuteur trouvé :</p>
+    <ul>
+        <li>Nom : {{ tuteur.nom }}</li>
+        <li>Prénom : {{ tuteur.prenom }}</li>
+    </ul>
+{% else %}
+    <p>Aucun tuteur trouvé pour le nom : <strong>{{ nomRecherche }}</strong></p>
+{% endif %}
+
+<a href="{{ path('search_tuteur_form') }}">Rechercher à nouveau</a>

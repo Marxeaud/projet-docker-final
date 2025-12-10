@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<h1>Bienvenue, {{ tuteur.prenom }} {{ tuteur.nom }}</h1>
+
+<h2>Mes étudiants</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Formation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for etudiant in etudiants %}
+        <tr>
+            <td>{{ etudiant.nom }}</td>
+            <td>{{ etudiant.prenom }}</td>
+            <td>{{ etudiant.formation }}</td>
+            <td>
+                <a href="{{ path('visites_list', {'id': etudiant.id}) }}" class="btn btn-info btn-sm">Voir visites</a>
+                <a href="{{ path('etudiants_edit', {'id': etudiant.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('etudiants_new') }}" class="btn btn-primary">Ajouter un étudiant</a>
+
+<h2 class="mt-5">Prochaines visites prévues</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Date</th>
+            <th>Commentaire</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+       {% for visite in visites %}
+    {% if visite.statut == 'prévue' %}
+        <tr>
+            <td>{{ visite.etudiant.nom }} {{ visite.etudiant.prenom }}</td>
+            <td>{{ visite.date|date('d/m/Y H:i') }}</td>
+            <td>{{ visite.commentaire }}</td>
+            <td>{{ visite.statut }}</td>
+            <td>
+                <a href="{{ path('visites_edit', {'id': visite.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                <a href="{{ path('visites_compte_rendu', {'id': visite.id}) }}" class="btn btn-secondary btn-sm">Compte-rendu</a>
+            </td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

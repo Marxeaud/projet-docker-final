@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Visites de {{ etudiant.nom }} {{ etudiant.prenom }}{% endblock %}
+
+{% block body %}
+<a href="{{ path('dashboard') }}" class="btn btn-secondary mb-3">Retour au dashboard</a>
+
+<h1>Visites de {{ etudiant.nom }} {{ etudiant.prenom }}</h1>
+
+<form method="get" class="mb-3 row g-2">
+    <div class="col-auto">
+        <select name="statut" class="form-select">
+            <option value="">Toutes</option>
+            <option value="prévue" {% if statut == 'prévue' %}selected{% endif %}>Prévue</option>
+            <option value="réalisée" {% if statut == 'réalisée' %}selected{% endif %}>Réalisée</option>
+            <option value="annulée" {% if statut == 'annulée' %}selected{% endif %}>Annulée</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="order" class="form-select">
+            <option value="ASC" {% if order == 'ASC' %}selected{% endif %}>Trier ↑</option>
+            <option value="DESC" {% if order == 'DESC' %}selected{% endif %}>Trier ↓</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Filtrer</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Commentaire</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for visite in visites %}
+        <tr>
+            <td>{{ visite.date|date('d/m/Y H:i') }}</td>
+            <td>{{ visite.commentaire }}</td>
+            <td>{{ visite.statut }}</td>
+            <td>
+                <a href="{{ path('visites_edit', {'id': visite.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                <a href="{{ path('visites_compte_rendu', {'id': visite.id}) }}" class="btn btn-secondary btn-sm">Compte-rendu</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('visites_new', {'id': etudiant.id}) }}" class="btn btn-success mt-3">Ajouter une visite</a>
+{% endblock %}

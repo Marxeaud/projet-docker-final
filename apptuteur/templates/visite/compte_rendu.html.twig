@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Compte-rendu{% endblock %}
+
+{% block body %}
+<h1>Compte-rendu de visite</h1>
+<p><strong>Étudiant :</strong> {{ visite.etudiant.nom }} {{ visite.etudiant.prenom }}</p>
+<p><strong>Date :</strong> {{ visite.date|date('d/m/Y H:i') }}</p>
+<p><strong>Commentaire initial :</strong> {{ visite.commentaire }}</p>
+<p><strong>Statut :</strong> {{ visite.statut }}</p>
+
+{{ form_start(form) }}
+{{ form_widget(form) }}
+<button class="btn btn-primary mt-2">Enregistrer</button>
+{{ form_end(form) }}
+
+<a href="{{ path('visites_list', {'id': visite.etudiant.id}) }}" class="btn btn-secondary mt-2">Retour aux visites</a>
+{% endblock %}
